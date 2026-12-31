@@ -1,0 +1,41 @@
+[default]
+extend-ignore-re = [
+  {%- if using_github %}
+  '\(\[.*\]\(https:\/\/github\.com\/.*\)\)', # CHANGELOG.md links
+  {%- elif using_azdo %}
+  '\(\[.*\]\(https:\/\/dev\.azure\.com\/.*\)\)', # CHANGELOG.md links
+  {%- endif %}
+  '-g[0-9a-f]{7,}\b', # git describe hashes, like copier-answers.yml's _commit
+  {%- if is_template %}
+  '(?m)^\| \d{4}-\d{2}-\d{2} \| [0-9a-f]{7,} \|', # commits in integration-test Test Records rows
+  {%- endif %}
+]
+
+[default.extend-words]
+{#- Writes each word once, since TOML rejects a repeated key, and quotes a key that isn't
+    a valid bare key, such as a name with a '.', which TOML would read as a dotted key. #}
+{%- set seen = [] %}
+{%- macro toml_string(text) -%}
+"{{ text | replace('\\', '\\\\') | replace('"', '\\"') }}"
+{%- endmacro %}
+{%- macro word(text) %}
+{%- if text not in seen %}
+{%- set _ = seen.append(text) %}
+{{ text if text | regex_search('^[A-Za-z0-9_-]+$') else toml_string(text) }} = {{ toml_string(text) }}
+{%- endif %}
+{%- endmacro %}
+# Author Name Components
+{%- for name_component in author_name.split() %}{{ word(name_component) }}{% endfor %}
+{%- if using_github %}
+# GitHub Username
+{{- word(github_username) }}
+{%- if github_org and github_org != 'None' %}
+# GitHub Organization
+{{- word(github_org) }}
+{%- endif %}
+{%- endif %}
+# Repo Name
+{{- word(repo_name) }}
+# Tool Names
+arbitre = "arbitre"
+# Custom Words Below
