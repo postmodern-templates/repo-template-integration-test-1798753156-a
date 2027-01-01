@@ -358,10 +358,10 @@ repository = "github.com/renovatebot/renovate"
 version = "9.19.1"
 backend = "pipx:copier"
 specifiers = ["9.19.1"]
-uv = { path = ".mise/locks/pipx-copier/9.19.1~3e6e2c0a", digest = "sha256:7f36ff1a1ae48119b37a2abf7ca14710f6594252991743c0c447e18eba7cf055" }
+uv = { path = ".mise/locks/pipx-copier/9.19.1~64c84629", digest = "sha256:08ef6aebf479473f095ebef2aa9e7fcda7689079aa8bf6dea8b2d94504b85b4c" }
 
 [tools."pipx:copier".options]
-with = '["jinja2-shell-extension==2.1.0"]'
+with = '["jinja2-shell-extension==2.1.1"]'
 
 [[tools."pipx:git+https://github.com/squidfunk/mike.git"]]
 version = "2.2.0+zensical-0.1.0"
